@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio de Disertación Filosófica — Análisis In Situ (UGR)</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES Y ESTÉTICA ACADÉMICA (UNIVERSIDAD DE GRANADA)
+       ========================================================================== */
+    :root {
+      --ugr-granate: #A32035;
+      --ugr-granate-dark: #7D1727;
+      --ugr-granate-soft: #FDF2F4;
+      --bg-page: #F8F9FA;
+      --bg-card: #FFFFFF;
+      --border-color: #E2E8F0;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+
+      /* Colores semánticos para análisis in situ */
+      --tozzi-prob-bg: #DBEAFE;
+      --tozzi-prob-border: #2563EB;
+      --tozzi-conc-bg: #E0E7FF;
+      --tozzi-conc-border: #4F46E5;
+      --tozzi-arg-bg: #DCFCE7;
+      --tozzi-arg-border: #16A34A;
+
+      --toulmin-bg: #F3E8FF;
+      --toulmin-border: #7E22CE;
+
+      --fuente-ok-bg: #D1FAE5;
+      --fuente-ok-border: #059669;
+      --fuente-vaga-bg: #FEF3C7;
+      --fuente-vaga-border: #D97706;
+
+      --alerta-bg: #FEE2E2;
+      --alerta-border: #DC2626;
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Cambria, serif;
+      --radius: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* ==========================================================================
+       CABECERA INSTITUCIONAL
+       ========================================================================== */
+    header {
+      background: linear-gradient(135deg, var(--ugr-granate) 0%, var(--ugr-granate-dark) 100%);
+      color: #FFFFFF;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 0.2rem;
+    }
+
+    .mode-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 4px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: #FFFFFF;
+      color: var(--ugr-granate);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y BARRA DE CONFIGURACIÓN
+       ========================================================================== */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 2.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .config-bar {
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .config-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #FFFFFF;
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--ugr-granate);
+      box-shadow: 0 0 0 3px rgba(163, 32, 53, 0.12);
+    }
+
+    .plan-info {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      border-left: 3px solid var(--ugr-granate);
+      padding: 0.45rem 0.65rem;
+      border-radius: 0 6px 6px 0;
+      margin-top: 0.25rem;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ugr-granate);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--ugr-granate-dark); }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-color: #CBD5E1;
+    }
+    .btn-secondary:hover { background: #F1F5F9; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: transparent;
+    }
+    .btn-ghost:hover { background: #F1F5F9; color: var(--text-main); }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       LAYOUT PRINCIPAL EN DOS COLUMNAS (60% / 40%)
+       ========================================================================== */
+    .workspace {
+      display: grid;
+      grid-template-columns: 60% 40%;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    /* COLUMNA IZQUIERDA: EDITOR Y VISOR IN SITU */
+    .editor-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1.1rem;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.82rem;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .metric-item strong {
+      color: var(--text-main);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ugr-granate);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-box button {
+      border: none;
+      background: #F1F5F9;
+      color: var(--text-main);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .timer-box button:hover { background: #E2E8F0; }
+
+    /* Guía rápida plegable */
+    details.quick-guide {
+      border-bottom: 1px solid var(--border-color);
+      background: #FFFDFD;
+    }
+
+    details.quick-guide summary {
+      padding: 0.65rem 1.1rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ugr-granate);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .guide-content {
+      padding: 0.5rem 1.1rem 1rem;
+      font-size: 0.82rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      color: var(--text-main);
+    }
+
+    .guide-content h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--ugr-granate);
+      margin-bottom: 0.35rem;
+    }
+
+    .guide-content ul {
+      padding-left: 1.1rem;
+    }
+
+    .guide-content li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Textarea de edición */
+    .editor-area {
+      padding: 1.1rem;
+    }
+
+    #essayInput {
+      width: 100%;
+      min-height: 520px;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #0F172A;
+      resize: vertical;
+      background: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       VISOR DE ANÁLISIS IN SITU
+       ========================================================================== */
+    .insitu-container {
+      display: none;
+      flex-direction: column;
+    }
+
+    .layer-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.85rem 1.1rem;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+      align-items: center;
+    }
+
+    .layer-filters span.filter-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: #F8FAFC;
+      color: var(--text-muted);
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip input {
+      accent-color: var(--ugr-granate);
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-color: #94A3B8;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .annotated-text {
+      padding: 1.35rem 1.5rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #0F172A;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+
+    .annotated-text p {
+      margin-bottom: 1.15rem;
+      text-align: justify;
+    }
+
+    .sent-span {
+      border-radius: 4px;
+      padding: 2px 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+
+    .sent-span:hover {
+      filter: brightness(0.96);
+    }
+
+    .sent-span.selected {
+      box-shadow: 0 0 0 2px var(--ugr-granate);
+    }
+
+    /* Clases de resaltado in situ */
+    .hl-tozzi-prob { background-color: var(--tozzi-prob-bg); border-bottom: 2px solid var(--tozzi-prob-border); }
+    .hl-tozzi-conc { background-color: var(--tozzi-conc-bg); border-bottom: 2px solid var(--tozzi-conc-border); }
+    .hl-tozzi-arg  { background-color: var(--tozzi-arg-bg);  border-bottom: 2px solid var(--tozzi-arg-border); }
+    .hl-toulmin    { background-color: var(--toulmin-bg);    border-bottom: 2px solid var(--toulmin-border); }
+    .hl-fuente-ok  { background-color: var(--fuente-ok-bg);  border-bottom: 2px solid var(--fuente-ok-border); }
+    .hl-fuente-vaga{ background-color: var(--fuente-vaga-bg);border-bottom: 2px solid var(--fuente-vaga-border); }
+    .hl-alerta     { background-color: var(--alerta-bg);     text-decoration: underline wavy var(--alerta-border); text-underline-offset: 4px; }
+
+    /* Etiquetas inline compactas */
+    .inline-badge {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: 3px;
+      margin-right: 2px;
+      vertical-align: middle;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-tozzi-prob { background: #2563EB; color: #FFF; }
+    .badge-tozzi-conc { background: #4F46E5; color: #FFF; }
+    .badge-tozzi-arg  { background: #16A34A; color: #FFF; }
+    .badge-toulmin    { background: #7E22CE; color: #FFF; }
+    .badge-fuente-ok  { background: #059669; color: #FFF; }
+    .badge-fuente-vaga{ background: #D97706; color: #FFF; }
+    .badge-alerta     { background: #DC2626; color: #FFF; }
+
+    /* Inspector de fragmento (fijo al pie del visor in situ) */
+    .inspector-panel {
+      border-top: 2px solid var(--ugr-granate);
+      background: #FFFDFD;
+      padding: 1rem 1.25rem;
+    }
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .inspector-header h3 {
+      font-size: 0.9rem;
+      color: var(--ugr-granate);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .inspector-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #334155;
+      background: #F8FAFC;
+      padding: 0.55rem 0.75rem;
+      border-left: 3px solid #94A3B8;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 0.75rem;
+    }
+
+    .inspector-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 7px;
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.84rem;
+    }
+
+    .inspector-item strong {
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .inspector-tip {
+      color: #475569;
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+    }
+
+    /* ==========================================================================
+       COLUMNA DERECHA: PANEL DE DIAGNÓSTICO Y RÚBRICA
+       ========================================================================== */
+    .diag-card {
+      overflow: hidden;
+    }
+
+    .tabs-nav {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      background: #F8FAFC;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.8rem 0.5rem;
+      border: none;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--ugr-granate);
+      border-bottom-color: var(--ugr-granate);
+      background: #FFFFFF;
+    }
+
+    .tab-pane {
+      display: none;
+      padding: 1.15rem;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Resumen y Rúbrica */
+    .score-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--ugr-granate-soft);
+      border: 1px solid rgba(163, 32, 53, 0.2);
+      border-radius: 9px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .score-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--ugr-granate);
+      line-height: 1;
+    }
+
+    .score-number span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .score-label {
+      font-size: 0.82rem;
+      color: var(--text-main);
+      max-width: 65%;
+    }
+
+    .rubric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .rubric-row {
+      font-size: 0.83rem;
+    }
+
+    .rubric-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    .bar-bg {
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-val {
+      height: 100%;
+      background: var(--ugr-granate);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ugr-granate);
+      margin: 1rem 0 0.55rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Equilibrio Kant vs Hegel */
+    .kant-hegel-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.8rem;
+      font-size: 0.82rem;
+    }
+
+    .kh-scale {
+      position: relative;
+      height: 10px;
+      background: linear-gradient(90deg, #2563EB 0%, #10B981 50%, #7C3AED 100%);
+      border-radius: 99px;
+      margin: 0.6rem 0;
+    }
+
+    .kh-marker {
+      position: absolute;
+      top: -4px;
+      width: 18px;
+      height: 18px;
+      background: #FFFFFF;
+      border: 3px solid #0F172A;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      transition: left 0.35s ease;
+    }
+
+    .kh-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Macroestructura */
+    .macro-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+    }
+
+    .macro-item {
+      padding: 0.55rem 0.75rem;
+      border-radius: 7px;
+      background: #F8FAFC;
+      border-left: 3px solid #94A3B8;
+    }
+    .macro-item.ok { border-left-color: #16A34A; background: #F0FDF4; }
+    .macro-item.warn { border-left-color: #D97706; background: #FFFBEB; }
+    .macro-item.bad { border-left-color: #DC2626; background: #FEF2F2; }
+
+    /* Toulmin y Tozzi */
+    .toulmin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .toulmin-card {
+      padding: 0.55rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      background: #F8FAFC;
+    }
+
+    .toulmin-card.found {
+      background: #F5F3FF;
+      border-color: #C4B5FD;
+    }
+
+    .toulmin-card .t-title {
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .author-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin: 0.2rem 0.25rem 0.2rem 0;
+    }
+
+    .author-pill.ok { background: var(--fuente-ok-bg); color: #065F46; border: 1px solid #A7F3D0; }
+    .author-pill.vaga { background: var(--fuente-vaga-bg); color: #92400E; border: 1px solid #FDE68A; }
+
+    /* Patologías y Revisión */
+    .alert-card {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #DC2626;
+      border-radius: 7px;
+      padding: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .alert-card.none {
+      background: #F0FDF4;
+      border-color: #BBF7D0;
+      border-left-color: #16A34A;
+      color: #166534;
+    }
+
+    .alert-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #7F1D1D;
+      margin: 0.3rem 0;
+      font-size: 0.8rem;
+    }
+
+    .feedback-pass {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 7px;
+      padding: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .revision-note {
+      width: 100%;
+      min-height: 90px;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      padding: 0.65rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    /* Toast / Mensaje no intrusivo (sin alert()) */
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .config-row {
+        grid-template-columns: 1fr;
+      }
+      .guide-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       IMPRESIÓN / EXPORTACIÓN A PDF
+       ========================================================================== */
+    @media print {
+      body { background: #FFFFFF; color: #000000; }
+      header { background: var(--ugr-granate) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .mode-switcher, .actions-row, .timer-box, .quick-guide, .layer-filters, .tabs-nav, #toast {
+        display: none !important;
+      }
+      .workspace { display: block; }
+      .card { box-shadow: none; border: 1px solid #CBD5E1; margin-bottom: 1rem; break-inside: avoid; }
+      .annotated-text { max-height: none; overflow: visible; }
+      .tab-pane { display: block !important; border-top: 1px solid #E2E8F0; }
+      .sent-span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .inline-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Laboratorio de Disertación Filosófica — Análisis In Situ</h1>
+        <p>Evaluación formativa in situ: Tozzi, Toulmin, Planes de desarrollo y Diagnóstico PAU · Didáctica de la Filosofía (UGR)</p>
+      </div>
+      <div class="mode-switcher" role="group" aria-label="Modo de extensión">
+        <button id="btnModeEnsayo" class="mode-btn active" onclick="setMode('ensayo')">Ensayo extenso (800–1.000 pal.)</button>
+        <button id="btnModePau" class="mode-btn" onclick="setMode('pau')">Simulacro PAU Andalucía (≤ 400 pal.)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- BARRA DE CONFIGURACIÓN DEL TEMA-PREGUNTA -->
+    <section class="card config-bar">
+      <div class="config-row">
+        <div class="field-group">
+          <label for="topicSelect">Tema-pregunta filosófico</label>
+          <select id="topicSelect" onchange="handleTopicChange()">
+            <option value="¿Es el pluralismo un obstáculo para la verdad?">¿Es el pluralismo un obstáculo para la verdad?</option>
+            <option value="¿Puede un individuo alcanzar la verdad y actuar bien solo o necesita a los demás?">¿Puede un individuo alcanzar la verdad y actuar bien solo o necesita a los demás?</option>
+            <option value="¿Es compatible la libertad individual con el determinismo científico?">¿Es compatible la libertad individual con el determinismo científico?</option>
+            <option value="¿Puede la inteligencia artificial sustituir el juicio moral humano?">¿Puede la inteligencia artificial sustituir el juicio moral humano?</option>
+            <option value="custom">Tema personalizado...</option>
+          </select>
+          <input type="text" id="customTopicInput" placeholder="Escribe tu propia pregunta filosófica..." style="display:none; margin-top:0.35rem;">
+        </div>
+
+        <div class="field-group">
+          <label for="planSelect">Plan de desarrollo elegido</label>
+          <select id="planSelect" onchange="updatePlanInfo()">
+            <option value="dialectico">Plan dialéctico (Tesis → Objeción → Superación matizada)</option>
+            <option value="progresivo">Plan progresivo (Sentido común → Niveles de rigor filosófico)</option>
+            <option value="analitico">Plan analítico (Descomposición en dimensiones complementarias)</option>
+          </select>
+          <div id="planInfoBox" class="plan-info"></div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-secondary" onclick="loadSampleEssay()">📄 Cargar disertación de ejemplo (~900 palabras)</button>
+        <button id="btnAnalyze" class="btn btn-primary" onclick="runAnalysis()">🔍 Analizar in situ</button>
+        <button id="btnEdit" class="btn btn-secondary" onclick="switchToEdit()" style="display:none;">✏️ Volver a editar</button>
+        <button class="btn btn-ghost" onclick="clearAll()">🗑️ Limpiar</button>
+        <button class="btn btn-secondary" style="margin-left:auto;" onclick="exportReport()">🖨️ Exportar informe (Imprimir / PDF)</button>
+      </div>
+    </section>
+
+    <!-- ZONA PRINCIPAL EN DOS COLUMNAS -->
+    <div class="workspace">
+      <!-- COLUMNA IZQUIERDA (60%): EDITOR Y VISOR IN SITU -->
+      <section class="card editor-card">
+        <div class="status-bar">
+          <div class="metrics">
+            <div class="progress-wrap">
+              <span class="metric-item"><strong id="wordCount">0</strong> / <span id="wordTarget">1000</span> pal.</span>
+              <div class="progress-track"><div id="wordProgress" class="progress-fill"></div></div>
+            </div>
+            <span class="metric-item"><strong id="paraCount">0</strong> párrafos</span>
+            <span class="metric-item">Lectura: <strong id="readTime">0 min</strong></span>
+          </div>
+
+          <div class="timer-box">
+            <span>⏱️ <strong id="timerDisplay">50:00</strong></span>
+            <button id="btnTimerToggle" onclick="toggleTimer()">Iniciar</button>
+            <button onclick="resetTimer()">Reiniciar</button>
+          </div>
+        </div>
+
+        <!-- Guía rápida plegable -->
+        <details class="quick-guide">
+          <summary>📘 Guía rápida: las 6 etapas operativas y banco de conectores filosóficos</summary>
+          <div class="guide-content">
+            <div>
+              <h4>Las 6 etapas operativas</h4>
+              <ul>
+                <li><strong>1. Lectura reiterada:</strong> subrayar nociones clave y vínculo verbal.</li>
+                <li><strong>2. Ideas en desorden:</strong> definiciones, contraejemplos y autores.</li>
+                <li><strong>3. Plan ordenado:</strong> fijar problema central y tipo de plan.</li>
+                <li><strong>4. Introducción:</strong> problematizar sin copiar, definir y anunciar tesis.</li>
+                <li><strong>5. Desarrollo y cierre:</strong> bloques Toulmin, diálogo autoral y cierre consecuente.</li>
+                <li><strong>6. Relectura crítica:</strong> auditar coherencia, léxico y ortografía.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Conectores por función (Toulmin / Tozzi)</h4>
+              <ul>
+                <li><strong>Problematizar:</strong> <em>la cuestión es si..., entra en tensión con..., ¿acaso...?</em></li>
+                <li><strong>Garantía:</strong> <em>en virtud del principio..., puesto que..., dado que...</em></li>
+                <li><strong>Objeción / Reserva:</strong> <em>sin embargo, podría objetarse que..., a menos que...</em></li>
+                <li><strong>Cualificador:</strong> <em>en gran medida, bajo ciertas condiciones, no necesariamente...</em></li>
+                <li><strong>Cierre:</strong> <em>en conclusión, por consiguiente, en síntesis...</em></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- MODO EDICIÓN -->
+        <div id="editView" class="editor-area">
+          <textarea id="essayInput" placeholder="Escribe aquí tu disertación filosófica (objetivo ~1.000 palabras en modo ensayo o ≤ 400 en modo PAU). Recuerda problematizar la pregunta antes de responder, definir los conceptos clave, dialogar con autores etiquetados (Autor + Obra/Corriente/Siglo) e incluir objeciones rigurosas..." oninput="updateLiveStats()"></textarea>
+        </div>
+
+        <!-- MODO ANÁLISIS IN SITU -->
+        <div id="insituView" class="insitu-container">
+          <div class="layer-filters">
+            <span class="filter-label">Capas:</span>
+            <label class="filter-chip active">
+              <input type="checkbox" id="chkTozzi" checked onchange="renderAnnotatedText()">
+              <span class="dot" style="background:#2563EB;"></span> Tríada Tozzi
+            </label>
+            <label class="filter-chip active">
+              <input type="checkbox" id="chkToulmin" checked onchange="renderAnnotatedText()">
+              <span class="dot" style="background:#7E22CE;"></span> Modelo Toulmin
+            </label>
+            <label class="filter-chip active">
+              <input type="checkbox" id="chkFuentes" checked onchange="renderAnnotatedText()">
+              <span class="dot" style="background:#059669;"></span> Fuentes filosóficas
+            </label>
+            <label class="filter-chip active">
+              <input type="checkbox" id="chkAlertas" checked onchange="renderAnnotatedText()">
+              <span class="dot" style="background:#DC2626;"></span> Patologías PAU
+            </label>
+          </div>
+
+          <div id="annotatedText" class="annotated-text"></div>
+
+          <!-- Inspector de fragmento -->
+          <div id="inspectorPanel" class="inspector-panel">
+            <div class="inspector-header">
+              <h3>🔎 Inspector de fragmento in situ</h3>
+              <span style="font-size:0.76rem; color:var(--text-muted);">Haz clic en cualquier oración resaltada</span>
+            </div>
+            <div id="inspectorBody">
+              <p style="font-size:0.84rem; color:var(--text-muted);">Selecciona una oración subrayada del texto superior para ver qué categorías teóricas (Tozzi, Toulmin, etiquetado de fuentes o alertas PAU) se han detectado y cómo perfeccionarla.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA (40%): PANEL DE DIAGNÓSTICO TEÓRICO Y RÚBRICA -->
+      <aside class="card diag-card">
+        <nav class="tabs-nav" role="tablist">
+          <button class="tab-btn active" onclick="switchTab('tabResumen', this)">Resumen y Rúbrica (2,50)</button>
+          <button class="tab-btn" onclick="switchTab('tabToulmin', this)">Toulmin y Tozzi</button>
+          <button class="tab-btn" onclick="switchTab('tabPatologias', this)">Patologías y Revisión</button>
+        </nav>
+
+        <!-- PESTAÑA 1: RESUMEN Y RÚBRICA -->
+        <div id="tabResumen" class="tab-pane active">
+          <div id="resumenContent" class="empty-state">
+            Redacta tu disertación o carga el ejemplo y pulsa <strong>«Analizar in situ»</strong> para obtener la evaluación formativa desglosada.
+          </div>
+        </div>
+
+        <!-- PESTAÑA 2: TOULMIN Y TOZZI -->
+        <div id="tabToulmin" class="tab-pane">
+          <div id="toulminContent" class="empty-state">
+            Aquí verás la cobertura de los 6 elementos de Stephen Toulmin, la radiografía de la tríada de Michel Tozzi y el análisis del etiquetado de autores filosóficos.
+          </div>
+        </div>
+
+        <!-- PESTAÑA 3: PATOLOGÍAS Y REVISIÓN -->
+        <div id="tabPatologias" class="tab-pane">
+          <div id="patologiasContent" class="empty-state">
+            Aquí aparecerán las patologías PAU detectadas in situ con su antídoto didáctico y la retroalimentación en dos pasadas.
+          </div>
+
+          <div class="section-title">Nota de revisión del estudiante</div>
+          <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.4rem;">
+            Anota qué cambios prioritarios vas a introducir en tu próxima versión y por qué (se incluirá al exportar el informe):
+          </p>
+          <textarea id="revisionNote" class="revision-note" placeholder="Ej.: He sustituido la mención vaga a Kant por una referencia precisa a su ética ilustrada del s. XVIII y he eliminado la frase de opinionismo..."></textarea>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       ESTADO GLOBAL Y CONFIGURACIÓN
+       ========================================================================== */
+    const state = {
+      mode: 'ensayo', // 'ensayo' (1000 pal) | 'pau' (400 pal)
+      targetWords: 1000,
+      timerSeconds: 50 * 60,
+      timerRunning: false,
+      timerInterval: null,
+      analysis: null,
+      selectedSentenceId: null
+    };
+
+    const PLAN_DESCRIPTIONS = {
+      dialectico: "<strong>Lógica:</strong> Tesis plausible → objeción rigurosa → superación o postura matizada. <strong>Riesgo PAU a prevenir:</strong> yuxtaposición no dialogada («por un lado... por otro...») sin evaluar razones.",
+      progresivo: "<strong>Lógica:</strong> Avanza desde la noción inmediata del sentido común hacia niveles crecientes de rigor filosófico. <strong>Riesgo PAU a prevenir:</strong> quedarse en lo descriptivo sin mostrar por qué el primer nivel es insuficiente.",
+      analitico: "<strong>Lógica:</strong> Descompone el problema examinando ángulos complementarios (epistemológico, ético, político). <strong>Riesgo PAU a prevenir:</strong> compartimentos estancos desconectados de la pregunta central."
+    };
+
+    /* ==========================================================================
+       DICCIONARIO DE FILÓSOFOS Y PATRONES DE ETIQUETADO
+       ========================================================================== */
+    const PHILOSOPHERS = [
+      "Platón", "Aristóteles", "Sócrates", "Descartes", "Kant", "Hegel", "Hume",
+      "Locke", "Hobbes", "Rousseau", "Spinoza", "Leibniz", "Nietzsche", "Marx",
+      "Mill", "Stuart Mill", "Bentham", "Ortega y Gasset", "Ortega", "Arendt",
+      "Hannah Arendt", "Rawls", "Habermas", "Foucault", "Beauvoir", "Simone de Beauvoir",
+      "Nussbaum", "Singer", "Popper", "Karl Popper", "Kuhn", "Wittgenstein",
+      "San Agustín", "Agustín de Hipona", "Tomás de Aquino", "Santo Tomás",
+      "Maquiavelo", "Epicuro", "Séneca", "Epicteto", "Schopenhauer", "Kierkegaard",
+      "Heidegger", "Sartre", "Gadamer", "Zambrano", "María Zambrano", "Sandel", "Byung-Chul Han"
+    ];
+
+    // Indicadores de buen etiquetado autoral (Obra, Siglo, Corriente o Concepto técnico)
+    const BACKING_CONTEXT_REGEX = /(siglo\s+[ivx]+|s\.\s*[ivx]+|\b(1[5-9]\d{2}|20\d{2})\b|en su obra|en\s+«[^»]+»|en\s+"[^"]+"|en\s+el\s+tema\s+de\s+nuestro\s+tiempo|sobre\s+la\s+libertad|la\s+república|república|ética\s+a\s+nicómaco|crítica\s+de\s+la\s+razón|fundamentación\s+de\s+la\s+metafísica|la\s+lógica\s+de\s+la\s+investigación|sociedad\s+abierta|discurso\s+del\s+método|contrato\s+social|leviatán|genealogía\s+de\s+la\s+moral|perspectivismo|racionalismo|empirismo|ilustrad[oa]|falsacionismo|utilitarismo|liberalismo|existencialismo|fenomenología|idealismo|estoicismo|deontología|contractualismo|intersubjetividad|imperativo\s+categórico|alegoría\s+de\s+la\s+caverna|doxa|episteme|falsabilidad|conjeturas\s+y\s+refutaciones|velo\s+de\s+ignorancia|acción\s+comunicativa)/i;
+
+    /* ==========================================================================
+       PATRONES LÉXICO-DISCURSIVOS EN ESPAÑOL (TOZZI, TOULMIN, PATOLOGÍAS)
+       ========================================================================== */
+    const PATTERNS = {
+      // Tríada de Michel Tozzi
+      tozzi_prob: [
+        /¿[^?]{12,}\?/,
+        /\b(la cuestión (central |radica |es )?si|el problema (filosófico |central |que se plantea )|entra en tensión|tensión (entre|subyacente)|dilema|paradoja|cabe preguntarse|conviene cuestionar|no es evidente que|pone en entredicho)\b/i
+      ],
+      tozzi_conc: [
+        /\b(entendemos por|cabe distinguir|debemos distinguir|conviene diferenciar|no debe confundirse|se define como|en sentido estricto|por\s+[a-záéíóúñ]+\s+entendemos|a diferencia de[l]?|frente al concepto de|noción de|episteme|doxa|relativismo|perspectivismo|intersubjetividad)\b/i
+      ],
+      tozzi_arg: [
+        /\b(por consiguiente|por lo tanto|en consecuencia|de ahí que|se sigue que|ello demuestra que|esto implica que|puesto que|dado que|ya que|porque|en virtud de|fundamenta que|justifica que)\b/i
+      ],
+
+      // Modelo de Stephen Toulmin
+      toulmin_tesis: [
+        /\b(defenderé que|sostengo que|mi tesis|la tesis (central |que defiendo )|argumentaré que|pretendo mostrar que|en esta disertación|proponemos que|cabe concluir que|en conclusión|en síntesis|por todo ello)\b/i
+      ],
+      toulmin_datos: [
+        /\b(por ejemplo|un caso (claro|concreto|relevante)|basta pensar en|en la actualidad|hoy en día|en las redes sociales|en la ciencia|en la medicina|en el ámbito|tal como ocurre en|pensemos en|consideremos el caso|evidencia empírica|experimento|desinformación|cámaras de eco)\b/i
+      ],
+      toulmin_garantia: [
+        /\b(en virtud del principio|regla general|criterio (epistémico|público|racional|compartido)|autoriza a|permite inferir|puesto que todo|si aceptamos que|dado que ninguna|solo es válido si|la razón por la cual|condición de posibilidad)\b/i
+      ],
+      toulmin_reserva: [
+        /\b(sin embargo|no obstante|ahora bien|puede objetarse|podría objetarse|cabe objetar|una objeción|a menos que|salvo que|a excepción de|con todo|pese a que|aunque es cierto que|reconocer un límite|por el contrario|frente a esta postura)\b/i
+      ],
+      toulmin_cualificador: [
+        /\b(en gran medida|bajo ciertas condiciones|no necesariamente|en principio|hasta cierto punto|siempre y cuando|en la medida en que|probablemente|plausiblemente|de modo condicionado|solo cuando|únicamente si)\b/i
+      ],
+
+      // Patologías PAU
+      pat_opinionismo: [
+        /\b(en mi opinión personal|yo creo que porque sí|todo el mundo tiene derecho a opinar|cada uno tiene su verdad|a mí me parece que|como todo el mundo sabe|hoy en día la gente piensa|es obvio que todo)\b/i
+      ],
+      pat_yuxtaposicion: [
+        /\b(por un lado[^.]{0,60}por otro lado|también hablaba de|asimismo pensaba que|por su parte\s+[A-ZÁÉÍÓÚ][a-záéíóú]+\s+decía)\b/i
+      ],
+      pat_respuesta_inmediata: [
+        /^\s*(sí|no)\s*[,.:!]/i
+      ],
+      pat_cierre_repetitivo: [
+        /\b(en resumen, como ya he dicho|como hemos visto anteriormente y nada más|en fin, cada uno puede pensar lo que quiera|para terminar, repito que)\b/i
+      ]
+    };
+
+    /* ==========================================================================
+       DISERTACIÓN DE EJEMPLO (~900 PALABRAS) CON ACIERTOS Y 2 ALERTAS DELIBERADAS
+       ========================================================================== */
+    const SAMPLE_ESSAY = `El hecho de que una sociedad democrática admita opiniones y cosmovisiones distintas no significa que todas ellas posean el mismo valor epistémico. Cuando nos preguntamos si el pluralismo constituye un obstáculo para la verdad, conviene suspender el impulso de responder de forma apresurada y descubrir la tensión subyacente: por un lado, la verdad parece exigir objetividad y unicidad; por otro, el pluralismo consagra la diversidad de perspectivas. Por pluralismo entendemos aquí el reconocimiento legítimo de múltiples puntos de vista en el espacio público, lo cual no debe confundirse con el relativismo, que equipara cualquier creencia sin criterio alguno. En esta disertación defenderé que el pluralismo no es necesariamente un obstáculo para la verdad, sino que, bajo ciertas condiciones institucionales y racionales, funciona como una condición favorable para corregir nuestros errores y aproximarnos a un conocimiento más sólido.
+
+Para fundamentar esta tesis, es necesario examinar cómo accedemos realmente a la realidad. Ningún individuo posee una mirada absoluta o desencarnada sobre el mundo; nuestra experiencia está siempre situada histórica y biográficamente. En virtud del principio de falibilidad humana, si un sujeto permanece encerrado en su único horizonte, corre el riesgo de confundir su perspectiva parcial con la totalidad de lo real. José Ortega y Gasset, desde su perspectivismo en El tema de nuestro tiempo (1923), sostiene que cada individuo capta una porción insustituible de lo real, de modo que la verdad integral solo se vislumbra integrando diversas perspectivas. Por ejemplo, en la investigación biomédica contemporánea o en el análisis del cambio climático, la colaboración entre equipos con enfoques metodológicos distintos permite detectar sesgos que desde una sola disciplina permanecerían invisibles.
+
+Esta dimensión epistémica del pluralismo se refuerza cuando atendemos a la función crítica del desacuerdo. John Stuart Mill, en el marco del liberalismo del siglo XIX en su obra Sobre la libertad, argumentaba que silenciar una opinión disidente perjudica tanto a quien la sostiene como a la humanidad entera: si la opinión acallada es verdadera, perdemos la oportunidad de cambiar el error por la verdad; si es falsa, perdemos la percepción más viva de la verdad que nace de su colisión con el error. De manera convergente, Karl Popper, desde el falsacionismo del siglo XX en La lógica de la investigación científica, mostró que el conocimiento científico no progresa acumulando certezas dogmáticas, sino sometiendo conjeturas a refutación pública. Así pues, dado que la crítica intersubjetiva es el motor de la corrección, la pluralidad de voces racionales constituye un recurso indispensable para depurar nuestras creencias.
+
+Sin embargo, podría objetarse con rigor que multiplicar las opiniones en la esfera pública no garantiza por sí solo el progreso epistémico, sino que a menudo genera ruido, polarización y confusión. Platón, en La República (siglo IV a. C.), ya advertía contra el peligro de la doxa —la mera opinión cambiante— frente a la episteme o conocimiento fundado, señalando que en una asamblea dominada por la retórica sofística puede imponerse el parecer más seductor y no el más verdadero. Basta pensar en la actualidad en el fenómeno de la desinformación algorítmica y las cámaras de eco en las redes sociales: cuando una comunidad concede el mismo crédito a una hipótesis contrastada que a un bulo viral, la diversidad de discursos dificulta gravemente el discernimiento de la verdad. Además, como decía Kant, hay que pensar por uno mismo.
+
+Esta objeción resulta decisiva porque nos obliga a matizar nuestra posición inicial y a establecer una distinción conceptual rigurosa. El pluralismo degenera en obstáculo para la verdad cuando se confunde con un relativismo acrítico o cuando carece de reglas compartidas de justificación. No obstante, frente a la tentación autoritaria de imponer una verdad única desde arriba —que históricamente ha conducido al dogmatismo—, la respuesta filosófica consiste en articular un pluralismo deliberativo. En gran medida, el desacuerdo solo resulta fecundo siempre y cuando los participantes acepten criterios públicos de evidencia, coherencia lógica y disposición a rectificar ante mejores razones. En mi opinión personal, todo el mundo tiene derecho a opinar lo que quiera y eso siempre es bueno para la convivencia.
+
+Si examinamos el problema desde una perspectiva más profunda, observamos que la verdad y el pluralismo no operan en planos excluyentes, sino complementarios. Mientras la verdad actúa como horizonte regulativo que orienta nuestra indagación y nos impide conformarnos con cualquier relato, el pluralismo funciona como el ecosistema crítico que evita la petrificación de nuestras certezas. Cuando una comunidad científica o democrática institucionaliza la revisión por pares, el debate argumentado y la transparencia de las pruebas, las divergencias iniciales dejan de ser un muro y se transforman en un filtro exigente contra el error.
+
+En conclusión, el pluralismo no es intrínsecamente enemigo de la verdad, pero tampoco constituye una garantía automática de alcanzarla. Si se reduce a una suma desordenada de opiniones inmunes a la crítica, alimenta la confusión y el relativismo; en cambio, si se ejerce como confrontación regulada por razones, pruebas y apertura a la refutación, se convierte en el mejor antídoto contra el dogmatismo individual. Por consiguiente, la tarea filosófica y cívica de nuestro tiempo no consiste en suprimir la diversidad de perspectivas, sino en cultivar las prácticas de diálogo racional que permiten transformar el desacuerdo en un camino compartido hacia la verdad.`;
+
+    /* ==========================================================================
+       INICIALIZACIÓN Y CONTROLES DE INTERFAZ
+       ========================================================================== */
+    window.onload = function() {
+      updatePlanInfo();
+      updateLiveStats();
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._hideTimer);
+      t._hideTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      state.targetWords = mode === 'pau' ? 400 : 1000;
+      document.getElementById('wordTarget').textContent = state.targetWords;
+      document.getElementById('btnModeEnsayo').classList.toggle('active', mode === 'ensayo');
+      document.getElementById('btnModePau').classList.toggle('active', mode === 'pau');
+      resetTimer();
+      updateLiveStats();
+      showToast(mode === 'pau' ? 'Modo Simulacro PAU Andalucía (≤ 400 palabras, 25 min)' : 'Modo Ensayo extenso (800–1.000 palabras, 50 min)');
+    }
+
+    function handleTopicChange() {
+      const sel = document.getElementById('topicSelect').value;
+      document.getElementById('customTopicInput').style.display = sel === 'custom' ? 'block' : 'none';
+    }
+
+    function updatePlanInfo() {
+      const plan = document.getElementById('planSelect').value;
+      document.getElementById('planInfoBox').innerHTML = PLAN_DESCRIPTIONS[plan];
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btnEl.classList.add('active');
+    }
+
+    /* ==========================================================================
+       CONTADOR EN VIVO Y CRONÓMETRO
+       ========================================================================== */
+    function countWords(text) {
+      const clean = text.trim();
+      if (!clean) return 0;
+      return clean.split(/\s+/).filter(Boolean).length;
+    }
+
+    function updateLiveStats() {
+      const text = document.getElementById('essayInput').value;
+      const words = countWords(text);
+      const paras = text.trim() ? text.trim().split(/\n\s*\n/).filter(p => p.trim().length > 0).length : 0;
+      const readMin = Math.max(1, Math.round(words / 200));
+
+      document.getElementById('wordCount').textContent = words;
+      document.getElementById('paraCount').textContent = paras;
+      document.getElementById('readTime').textContent = words === 0 ? '0 min' : `${readMin} min`;
+
+      const pct = Math.min(100, Math.round((words / state.targetWords) * 100));
+      const fill = document.getElementById('wordProgress');
+      fill.style.width = pct + '%';
+
+      if (state.mode === 'pau' && words > 420) {
+        fill.style.backgroundColor = '#DC2626';
+      } else if (pct >= 80) {
+        fill.style.backgroundColor = '#16A34A';
+      } else {
+        fill.style.backgroundColor = 'var(--ugr-granate)';
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('btnTimerToggle');
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        btn.textContent = 'Reanudar';
+      } else {
+        state.timerRunning = true;
+        btn.textContent = 'Pausar';
+        state.timerInterval = setInterval(() => {
+          if (state.timerSeconds > 0) {
+            state.timerSeconds--;
+            document.getElementById('timerDisplay').textContent = formatTime(state.timerSeconds);
+          } else {
+            clearInterval(state.timerInterval);
+            state.timerRunning = false;
+            btn.textContent = 'Fin';
+            showToast('⏰ Tiempo completado. Revisa tu texto antes de entregar.');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.timerSeconds = state.mode === 'pau' ? 25 * 60 : 50 * 60;
+      document.getElementById('timerDisplay').textContent = formatTime(state.timerSeconds);
+      document.getElementById('btnTimerToggle').textContent = 'Iniciar';
+    }
+
+    /* ==========================================================================
+       ACCIONES PRINCIPALES
+       ========================================================================== */
+    function loadSampleEssay() {
+      document.getElementById('topicSelect').value = "¿Es el pluralismo un obstáculo para la verdad?";
+      handleTopicChange();
+      document.getElementById('planSelect').value = "dialectico";
+      updatePlanInfo();
+      document.getElementById('essayInput').value = SAMPLE_ESSAY;
+      updateLiveStats();
+      switchToEdit();
+      showToast('Disertación de ejemplo cargada (~880 palabras). Pulsa "Analizar in situ".');
+    }
+
+    function switchToEdit() {
+      document.getElementById('editView').style.display = 'block';
+      document.getElementById('insituView').style.display = 'none';
+      document.getElementById('btnEdit').style.display = 'none';
+    }
+
+    function clearAll() {
+      document.getElementById('essayInput').value = '';
+      document.getElementById('revisionNote').value = '';
+      state.analysis = null;
+      state.selectedSentenceId = null;
+      updateLiveStats();
+      switchToEdit();
+      document.getElementById('resumenContent').innerHTML = '<div class="empty-state">Redacta tu disertación o carga el ejemplo y pulsa <strong>«Analizar in situ»</strong>.</div>';
+      document.getElementById('toulminContent').innerHTML = '<div class="empty-state">Sin análisis activo.</div>';
+      document.getElementById('patologiasContent').innerHTML = '<div class="empty-state">Sin análisis activo.</div>';
+      showToast('Espacio de trabajo limpiado.');
+    }
+
+    function exportReport() {
+      if (!state.analysis) {
+        const text = document.getElementById('essayInput').value.trim();
+        if (text.length > 30) {
+          runAnalysis();
+        } else {
+          showToast('Escribe o carga una disertación antes de exportar el informe.');
+          return;
+        }
+      }
+      window.print();
+    }
+
+    /* ==========================================================================
+       MOTOR DE SEGMENTACIÓN Y ANÁLISIS FILOSÓFICO EN ESPAÑOL
+       ========================================================================== */
+    function splitIntoSentences(paragraph) {
+      // Protege abreviaturas comunes para evitar cortes falsos
+      const protectedText = paragraph
+        .replace(/\b(p\.\s*ej|ej|etc|s|sig|cap|vol|art|dr|dra|sr|sra|a\.\s*C|d\.\s*C)\./gi, '$1§DOT§');
+      const raw = protectedText.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [protectedText];
+      return raw.map(s => s.replace(/§DOT§/g, '.').trim()).filter(Boolean);
+    }
+
+    function matchAny(str, regexList) {
+      return regexList.some(r => r.test(str));
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function runAnalysis() {
+      const rawText = document.getElementById('essayInput').value.trim();
+      const words = countWords(rawText);
+
+      if (words < 25) {
+        showToast('Escribe al menos 25 palabras para realizar un análisis in situ significativo.');
+        return;
+      }
+
+      const paragraphs = rawText.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      const analyzedParagraphs = [];
+      let sentenceGlobalId = 0;
+
+      // Contadores globales
+      const stats = {
+        words,
+        paragraphsCount: paragraphs.length,
+        tozzi: { prob: [], conc: [], arg: [] },
+        toulmin: {
+          tesis: [], datos: [], garantia: [], respaldo: [], reserva: [], cualificador: []
+        },
+        authors: {}, // { name: { wellTagged: bool, sentences: [] } }
+        alerts: []
+      };
+
+      paragraphs.forEach((pText, pIdx) => {
+        const isFirstPara = pIdx === 0;
+        const isLastPara = pIdx === paragraphs.length - 1 && paragraphs.length > 1;
+        const sentences = splitIntoSentences(pText);
+        const analyzedSentences = [];
+
+        sentences.forEach((sText, sIdx) => {
+          const id = sentenceGlobalId++;
+          const tags = [];
+
+          // 1. TRÍADA DE TOZZI
+          if (matchAny(sText, PATTERNS.tozzi_prob)) {
+            tags.push({
+              layer: 'tozzi', type: 'tozzi-prob', badge: 'Tozzi: Problematiza',
+              title: 'Tríada de Michel Tozzi — Problematización',
+              desc: 'Cuestiona evidencias o explicita una tensión conceptual antes de responder.',
+              tip: 'Asegúrate de que el problema enlaza las nociones principales de la pregunta.'
+            });
+            stats.tozzi.prob.push(sText);
+          }
+          if (matchAny(sText, PATTERNS.tozzi_conc)) {
+            tags.push({
+              layer: 'tozzi', type: 'tozzi-conc', badge: 'Tozzi: Conceptualiza',
+              title: 'Tríada de Michel Tozzi — Conceptualización',
+              desc: 'Define, acota o distingue nociones filosóficas con precisión.',
+              tip: 'Mantén esta distinción conceptual de forma coherente a lo largo del desarrollo.'
+            });
+            stats.tozzi.conc.push(sText);
+          }
+          if (matchAny(sText, PATTERNS.tozzi_arg)) {
+            tags.push({
+              layer: 'tozzi', type: 'tozzi-arg', badge: 'Tozzi: Argumenta',
+              title: 'Tríada de Michel Tozzi — Argumentación',
+              desc: 'Articula premisas e inferencias mediante marcadores lógicos.',
+              tip: 'Comprueba que el paso de la premisa a la conclusión no contiene saltos arbitrarios.'
+            });
+            stats.tozzi.arg.push(sText);
+          }
+
+          // 2. MODELO DE TOULMIN
+          if (matchAny(sText, PATTERNS.toulmin_tesis)) {
+            tags.push({
+              layer: 'toulmin', type: 'toulmin', badge: 'Toulmin: Tesis',
+              title: 'Modelo de Toulmin — Pretensión / Tesis (Claim)',
+              desc: 'Formula una posición filosófica clara que responde al problema.',
+              tip: 'Una buena tesis responde a toda la pregunta y se sostiene con garantías y respaldos.'
+            });
+            stats.toulmin.tesis.push(sText);
+          }
+          if (matchAny(sText, PATTERNS.toulmin_datos)) {
+            tags.push({
+              layer: 'toulmin', type: 'toulmin', badge: 'Toulmin: Datos',
+              title: 'Modelo de Toulmin — Datos / Evidencia (Grounds)',
+              desc: 'Aporta casos reales, ejemplos pertinentes o dilemas contemporáneos.',
+              tip: 'Conecta siempre el ejemplo con un principio filosófico (garantía) para evitar la mera anécdota.'
+            });
+            stats.toulmin.datos.push(sText);
+          }
+          if (matchAny(sText, PATTERNS.toulmin_garantia)) {
+            tags.push({
+              layer: 'toulmin', type: 'toulmin', badge: 'Toulmin: Garantía',
+              title: 'Modelo de Toulmin — Garantía (Warrant)',
+              desc: 'Explicita el principio o regla filosófica que autoriza pasar de los datos a la tesis.',
+              tip: 'La garantía es el corazón inferencial del párrafo filosófico.'
+            });
+            stats.toulmin.garantia.push(sText);
+          }
+          if (matchAny(sText, PATTERNS.toulmin_reserva)) {
+            tags.push({
+              layer: 'toulmin', type: 'toulmin', badge: 'Toulmin: Reserva',
+              title: 'Modelo de Toulmin — Reserva / Refutación (Rebuttal)',
+              desc: 'Anticipa objeciones rigurosas o delimita excepciones. Vacuna contra el dogmatismo.',
+              tip: 'Tras plantear una objeción fuerte, dedica las siguientes líneas a responderla o matizar tu tesis.'
+            });
+            stats.toulmin.reserva.push(sText);
+          }
+          if (matchAny(sText, PATTERNS.toulmin_cualificador)) {
+            tags.push({
+              layer: 'toulmin', type: 'toulmin', badge: 'Toulmin: Cualificador',
+              title: 'Modelo de Toulmin — Cualificador modal (Qualifier)',
+              desc: 'Matiza el grado de certeza o las condiciones bajo las cuales vale la conclusión.',
+              tip: 'El matiz distingue el rigor filosófico de la afirmación categórica simplista.'
+            });
+            stats.toulmin.cualificador.push(sText);
+          }
+
+          // 3. ETIQUETADO DE FUENTES FILOSÓFICAS (RESPALDO)
+          const foundAuthorsInSent = [];
+          PHILOSOPHERS.forEach(author => {
+            const regex = new RegExp(`\\b${author}\\b`, 'i');
+            if (regex.test(sText)) {
+              // Evitar duplicar "Ortega" si ya se detectó "Ortega y Gasset"
+              if (author === 'Ortega' && /\bOrtega y Gasset\b/i.test(sText)) return;
+              if (author === 'Mill' && /\bStuart Mill\b/i.test(sText)) return;
+              if (author === 'Popper' && /\bKarl Popper\b/i.test(sText)) return;
+              if (author === 'Arendt' && /\bHannah Arendt\b/i.test(sText)) return;
+              if (author === 'Beauvoir' && /\bSimone de Beauvoir\b/i.test(sText)) return;
+              if (author === 'Zambrano' && /\bMaría Zambrano\b/i.test(sText)) return;
+              foundAuthorsInSent.push(author);
+            }
+          });
+
+          if (foundAuthorsInSent.length > 0) {
+            const hasRichContext = BACKING_CONTEXT_REGEX.test(sText);
+            foundAuthorsInSent.forEach(a => {
+              if (!stats.authors[a]) stats.authors[a] = { wellTagged: false, count: 0 };
+              stats.authors[a].count++;
+              if (hasRichContext) stats.authors[a].wellTagged = true;
+            });
+
+            if (hasRichContext) {
+              tags.push({
+                layer: 'fuentes', type: 'fuente-ok', badge: `Respaldo: ${foundAuthorsInSent[0]}`,
+                title: `Etiquetado riguroso de fuente (${foundAuthorsInSent.join(', ')})`,
+                desc: 'Emplea la técnica de «etiquetar las ideas» (Autor + Obra/Corriente/Siglo/Concepto) como Respaldo (Backing) de Toulmin.',
+                tip: 'Excelente integración dialógica de la Historia de la Filosofía al servicio de tu argumento.'
+              });
+              stats.toulmin.respaldo.push(sText);
+            } else {
+              tags.push({
+                layer: 'fuentes', type: 'fuente-vaga', badge: `Fuente vaga: ${foundAuthorsInSent[0]}`,
+                title: `Mención vaga de autor (${foundAuthorsInSent.join(', ')})`,
+                desc: 'Cita al autor de pasada sin especificar obra, corriente, siglo o concepto técnico.',
+                tip: 'Antídoto: aplica «Autor + Corriente + Siglo + Obra + Concepto» (ej.: «Kant, desde la ética ilustrada del s. XVIII en su Fundamentación...»).'
+              });
+            }
+          }
+
+          // 4. PATOLOGÍAS PAU / ALERTAS
+          if (isFirstPara && sIdx === 0 && matchAny(sText, PATTERNS.pat_respuesta_inmediata)) {
+            const alertObj = {
+              name: 'Error 1: Respuesta inmediata',
+              quote: sText,
+              antidote: 'Suspende el «sí» o «no» inicial. Dedica las primeras líneas a mostrar por qué la pregunta encierra una tensión filosófica.'
+            };
+            stats.alerts.push(alertObj);
+            tags.push({
+              layer: 'alertas', type: 'alerta', badge: 'Alerta: Respuesta inmediata',
+              title: alertObj.name,
+              desc: 'Contestar «sí» o «no» al instante confunde pregunta con problema y clausura la reflexión.',
+              tip: alertObj.antidote
+            });
+          }
+
+          if (matchAny(sText, PATTERNS.pat_opinionismo)) {
+            const alertObj = {
+              name: 'Opinionismo vacío',
+              quote: sText,
+              antidote: 'Elimina pareceres personales sin justificación («en mi opinión personal», «todo el mundo tiene derecho a opinar»). Aplica la plantilla Toulmin: ninguna tesis sin garantía ni respaldo.'
+            };
+            stats.alerts.push(alertObj);
+            tags.push({
+              layer: 'alertas', type: 'alerta', badge: 'Alerta: Opinionismo',
+              title: alertObj.name,
+              desc: 'Expresa un lugar común u opinión personal no fundamentada filosóficamente.',
+              tip: alertObj.antidote
+            });
+          }
+
+          if (matchAny(sText, PATTERNS.pat_yuxtaposicion)) {
+            const alertObj = {
+              name: 'Yuxtaposición simple',
+              quote: sText,
+              antidote: 'Evita encadenar «por un lado... por otro...» sin diálogo. Usa frases bisagra: «Frente a la premisa de X, Y objetaría que...».'
+            };
+            stats.alerts.push(alertObj);
+            tags.push({
+              layer: 'alertas', type: 'alerta', badge: 'Alerta: Yuxtaposición',
+              title: alertObj.name,
+              desc: 'Presenta posturas o autores en paralelo sin confrontar sus premisas.',
+              tip: alertObj.antidote
+            });
+          }
+
+          if (isLastPara && matchAny(sText, PATTERNS.pat_cierre_repetitivo)) {
+            const alertObj = {
+              name: 'Cierre repetitivo',
+              quote: sText,
+              antidote: 'Practica uno de los 3 cierres válidos: conclusión decidida, solución matizada o cierre abierto razonado.'
+            };
+            stats.alerts.push(alertObj);
+            tags.push({
+              layer: 'alertas', type: 'alerta', badge: 'Alerta: Cierre repetitivo',
+              title: alertObj.name,
+              desc: 'Resume mecánicamente lo anterior o cierra con una fórmula vacía.',
+              tip: alertObj.antidote
+            });
+          }
+
+          analyzedSentences.push({ id, text: sText, tags });
+        });
+
+        analyzedParagraphs.push(analyzedSentences);
+      });
+
+      // Alerta estructural si no hay ninguna objeción/reserva en todo el texto
+      if (stats.toulmin.reserva.length === 0) {
+        stats.alerts.push({
+          name: 'Ausencia de objeción / Reserva (Toulmin)',
+          quote: '(Alerta global en el cuerpo del texto)',
+          antidote: 'Introduce al menos un párrafo o bloque con una objeción fuerte («Sin embargo, podría objetarse que...») y respóndela para demostrar pensamiento crítico.'
+        });
+      }
+
+      // Alerta de extensión en modo PAU
+      if (state.mode === 'pau' && words > 420) {
+        stats.alerts.push({
+          name: 'Exceso de extensión para PAU Andalucía',
+          quote: `Tu texto tiene ${words} palabras (tope orientativo: 400 palabras).`,
+          antidote: 'Practica la «poda filosófica»: reduce redundancias manteniendo intactos los conceptos, la garantía y las referencias autorales.'
+        });
+      }
+
+      state.analysis = {
+        paragraphs: analyzedParagraphs,
+        stats,
+        scores: computeRubricScores(stats, analyzedParagraphs)
+      };
+
+      // Mostrar vista in situ
+      document.getElementById('editView').style.display = 'none';
+      document.getElementById('insituView').style.display = 'flex';
+      document.getElementById('btnEdit').style.display = 'inline-flex';
+
+      renderAnnotatedText();
+      renderDiagnostics();
+      showToast('Análisis in situ completado. Haz clic en cualquier fragmento resaltado.');
+    }
+
+    /* ==========================================================================
+       CÁLCULO DE RÚBRICA ANALÍTICA (2,50 PUNTOS) Y EQUILIBRIO KANT / HEGEL
+       ========================================================================== */
+    function computeRubricScores(stats, paragraphs) {
+      // 1. Adecuación y problematización (máx 0.40)
+      let sProb = 0.15;
+      if (stats.tozzi.prob.length >= 1) sProb += 0.15;
+      if (stats.tozzi.conc.length >= 1) sProb += 0.10;
+      if (stats.alerts.some(a => a.name.includes('Respuesta inmediata'))) sProb = Math.max(0.10, sProb - 0.15);
+
+      // 2. Desarrollo argumentativo - Toulmin (máx 0.80)
+      const toulminKeys = ['tesis', 'datos', 'garantia', 'respaldo', 'reserva', 'cualificador'];
+      const toulminCount = toulminKeys.filter(k => stats.toulmin[k].length > 0).length;
+      let sArg = (toulminCount / 6) * 0.70 + (stats.tozzi.arg.length >= 3 ? 0.10 : 0.04);
+      if (stats.alerts.some(a => a.name.includes('Opinionismo'))) sArg = Math.max(0.15, sArg - 0.10);
+
+      // 3. Contenido filosófico y etiquetado (máx 0.50)
+      const authorList = Object.values(stats.authors);
+      const wellTaggedCount = authorList.filter(a => a.wellTagged).length;
+      let sCont = 0.10;
+      if (authorList.length >= 1) sCont += 0.15;
+      if (wellTaggedCount >= 1) sCont += 0.15;
+      if (wellTaggedCount >= 2) sCont += 0.10;
+
+      // 4. Estructura, plan y expresión (máx 0.40)
+      let sEst = 0.15;
+      if (stats.paragraphsCount >= 3) sEst += 0.15;
+      if (stats.toulmin.tesis.length >= 1) sEst += 0.10;
+      if (state.mode === 'pau' && stats.words > 420) sEst = Math.max(0.10, sEst - 0.10);
+
+      // 5. Originalidad, objeción y pensamiento crítico (máx 0.40)
+      let sCrit = 0.10;
+      if (stats.toulmin.reserva.length >= 1) sCrit += 0.15;
+      if (stats.toulmin.cualificador.length >= 1) sCrit += 0.10;
+      if (stats.toulmin.datos.length >= 1) sCrit += 0.05;
+
+      const round2 = n => Math.min(Number(n.toFixed(2)), 2.5);
+      const dims = {
+        prob: Math.min(0.40, round2(sProb)),
+        arg: Math.min(0.80, round2(sArg)),
+        cont: Math.min(0.50, round2(sCont)),
+        est: Math.min(0.40, round2(sEst)),
+        crit: Math.min(0.40, round2(sCrit))
+      };
+      const total = round2(dims.prob + dims.arg + dims.cont + dims.est + dims.crit);
+
+      // Equilibrio Kant (autonomía argumentativa) vs Hegel (densidad histórico-filosófica)
+      // 0 = extremo Kant (solo opinión/argumento sin autores), 50 = equilibrio ideal, 100 = extremo Hegel (solo autores)
+      const kantScore = stats.tozzi.prob.length + stats.tozzi.arg.length + stats.toulmin.reserva.length + stats.toulmin.garantia.length;
+      const hegelScore = wellTaggedCount * 2.5 + authorList.length;
+      let khPos = 50;
+      if (kantScore + hegelScore > 0) {
+        khPos = Math.round((hegelScore / (kantScore + hegelScore)) * 100);
+        khPos = Math.max(10, Math.min(90, khPos));
+      }
+
+      return { dims, total, khPos, toulminCount };
+    }
+
+    /* ==========================================================================
+       RENDERIZADO DEL TEXTO ANOTADO IN SITU
+       ========================================================================== */
+    function renderAnnotatedText() {
+      if (!state.analysis) return;
+
+      const activeLayers = {
+        tozzi: document.getElementById('chkTozzi').checked,
+        toulmin: document.getElementById('chkToulmin').checked,
+        fuentes: document.getElementById('chkFuentes').checked,
+        alertas: document.getElementById('chkAlertas').checked
+      };
+
+      // Actualizar estilo visual de los chips
+      ['Tozzi', 'Toulmin', 'Fuentes', 'Alertas'].forEach(name => {
+        const chk = document.getElementById('chk' + name);
+        chk.parentElement.classList.toggle('active', chk.checked);
+      });
+
+      const container = document.getElementById('annotatedText');
+      container.innerHTML = '';
+
+      state.analysis.paragraphs.forEach(para => {
+        const pEl = document.createElement('p');
+
+        para.forEach(sent => {
+          const visibleTags = sent.tags.filter(t => activeLayers[t.layer]);
+          const span = document.createElement('span');
+          span.className = 'sent-span';
+          span.dataset.sid = sent.id;
+
+          if (visibleTags.length > 0) {
+            // Prioridad visual de resaltado: alerta > fuente > toulmin > tozzi
+            const priority = ['alerta', 'fuente-vaga', 'fuente-ok', 'toulmin', 'tozzi-prob', 'tozzi-conc', 'tozzi-arg'];
+            visibleTags.sort((a, b) => priority.indexOf(a.type) - priority.indexOf(b.type));
+            const primary = visibleTags[0];
+            span.classList.add('hl-' + primary.type);
+
+            if (state.selectedSentenceId === sent.id) {
+              span.classList.add('selected');
+            }
+
+            // Construir badges compactos (máx 2 inline para mantener legibilidad)
+            const badgesHtml = visibleTags.slice(0, 2).map(t =>
+              `<span class="inline-badge badge-${t.type}">${escapeHtml(t.badge)}</span>`
+            ).join('');
+            const extraBadge = visibleTags.length > 2
+              ? `<span class="inline-badge" style="background:#475569;color:#FFF;">+${visibleTags.length - 2}</span>`
+              : '';
+
+            span.innerHTML = escapeHtml(sent.text) + badgesHtml + extraBadge + ' ';
+            span.onclick = () => inspectSentence(sent);
+          } else {
+            span.textContent = sent.text + ' ';
+          }
+
+          pEl.appendChild(span);
+        });
+
+        container.appendChild(pEl);
+      });
+    }
+
+    function inspectSentence(sent) {
+      state.selectedSentenceId = sent.id;
+      document.querySelectorAll('.sent-span.selected').forEach(el => el.classList.remove('selected'));
+      const target = document.querySelector(`.sent-span[data-sid="${sent.id}"]`);
+      if (target) target.classList.add('selected');
+
+      const body = document.getElementById('inspectorBody');
+      let html = `<div class="inspector-quote">«${escapeHtml(sent.text)}»</div>`;
+
+      sent.tags.forEach(t => {
+        html += `
+          <div class="inspector-item">
+            <strong><span class="inline-badge badge-${t.type}" style="margin-left:0;margin-right:6px;">${escapeHtml(t.badge)}</span> ${escapeHtml(t.title)}</strong>
+            <div>${escapeHtml(t.desc)}</div>
+            <div class="inspector-tip">💡 <em>Orientación didáctica:</em> ${escapeHtml(t.tip)}</div>
+          </div>
+        `;
+      });
+
+      body.innerHTML = html;
+    }
+
+    /* ==========================================================================
+       RENDERIZADO DEL PANEL DERECHO (RÚBRICA, TOULMIN/TOZZI, PATOLOGÍAS)
+       ========================================================================== */
+    function renderDiagnostics() {
+      const { stats, scores, paragraphs } = state.analysis;
+
+      // 1. PESTAÑA RESUMEN Y RÚBRICA
+      const khText = scores.khPos < 30
+        ? "⚠️ <strong>Tendencia al relativismo opinativo (exceso Kant sin Hegel):</strong> hay argumentación propia, pero falta densidad histórico-conceptual y diálogo con autores."
+        : scores.khPos > 70
+          ? "⚠️ <strong>Tendencia al dogmatismo memorístico (exceso Hegel sin Kant):</strong> predominan las referencias a autores sobre tu propia voz argumentativa."
+          : "✅ <strong>Equilibrio Kant–Hegel saludable:</strong> combinas autonomía racional («aprender a filosofar») con tradición filosófica («aprender filosofía»).";
+
+      const introOk = paragraphs.length > 0 && (stats.tozzi.prob.length > 0 || stats.tozzi.conc.length > 0);
+      const cierreBad = stats.alerts.some(a => a.name.includes('Cierre repetitivo'));
+      const cierreMatizado = stats.toulmin.cualificador.length > 0 && stats.toulmin.tesis.length > 0;
+
+      document.getElementById('resumenContent').innerHTML = `
+        <div class="score-hero">
+          <div class="score-number">${scores.total.toFixed(2)} <span>/ 2,50</span></div>
+          <div class="score-label">Estimación formativa basada en la rúbrica analítica docente (UGR / DUA). No sustituye la evaluación del profesorado.</div>
+        </div>
+
+        <div class="rubric-list">
+          ${renderRubricRow('Adecuación y problematización', scores.dims.prob, 0.40)}
+          ${renderRubricRow('Desarrollo argumentativo (Toulmin)', scores.dims.arg, 0.80)}
+          ${renderRubricRow('Contenido filosófico y etiquetado', scores.dims.cont, 0.50)}
+          ${renderRubricRow('Estructura, plan y expresión', scores.dims.est, 0.40)}
+          ${renderRubricRow('Originalidad, objeción y crítica', scores.dims.crit, 0.40)}
+        </div>
+
+        <div class="section-title">Equilibrio Kant vs. Hegel</div>
+        <div class="kant-hegel-box">
+          <div class="kh-labels">
+            <span>Kant (Aprender a filosofar)</span>
+            <span>Hegel (Aprender filosofía)</span>
+          </div>
+          <div class="kh-scale">
+            <div class="kh-marker" style="left:${scores.khPos}%;"></div>
+          </div>
+          <div>${khText}</div>
+        </div>
+
+        <div class="section-title">Diagnóstico de Macroestructura</div>
+        <div class="macro-grid">
+          <div class="macro-item ${introOk ? 'ok' : 'warn'}">
+            <strong>Introducción:</strong> ${introOk ? 'Se detecta problematización y/o acotación conceptual inicial.' : 'Conviene explicitar mejor el problema filosófico y definir los conceptos clave en el primer párrafo.'}
+          </div>
+          <div class="macro-item ${stats.paragraphsCount >= 3 ? 'ok' : 'warn'}">
+            <strong>Desarrollo (${document.getElementById('planSelect').value}):</strong> ${stats.paragraphsCount} párrafos detectados. ${stats.toulmin.reserva.length > 0 ? 'Incluye contraste dialógico/objeción.' : 'Falta introducir una objeción explícita que tense el desarrollo.'}
+          </div>
+          <div class="macro-item ${cierreBad ? 'bad' : (cierreMatizado ? 'ok' : 'warn')}">
+            <strong>Cierre filosófico:</strong> ${cierreBad ? 'Se detecta fórmula de cierre repetitivo.' : (cierreMatizado ? 'Cierre consecuente y matizado.' : 'Asegúrate de cerrar con una síntesis decidida, matizada o abierta razonada.')}
+          </div>
+        </div>
+      `;
+
+      // 2. PESTAÑA TOULMIN Y TOZZI
+      const tItems = [
+        { key: 'tesis', label: 'Pretensión / Tesis' },
+        { key: 'datos', label: 'Datos / Ejemplos' },
+        { key: 'garantia', label: 'Garantía (Warrant)' },
+        { key: 'respaldo', label: 'Respaldo (Backing)' },
+        { key: 'reserva', label: 'Reserva / Objeción' },
+        { key: 'cualificador', label: 'Cualificador modal' }
+      ];
+
+      const toulminHtml = tItems.map(it => {
+        const count = stats.toulmin[it.key].length;
+        return `
+          <div class="toulmin-card ${count > 0 ? 'found' : ''}">
+            <div class="t-title"><span>${count > 0 ? '✅' : '⬜'} ${it.label}</span> <span>${count}</span></div>
+          </div>
+        `;
+      }).join('');
+
+      const authorNames = Object.keys(stats.authors);
+      const authorsHtml = authorNames.length === 0
+        ? '<p style="font-size:0.82rem; color:var(--text-muted);">No se han detectado filósofos citados. Recuerda incorporar autores como respaldo argumental.</p>'
+        : authorNames.map(name => {
+            const info = stats.authors[name];
+            return `<span class="author-pill ${info.wellTagged ? 'ok' : 'vaga'}">${info.wellTagged ? '✓' : '⚠'} ${name} (${info.wellTagged ? 'Bien etiquetado' : 'Mención vaga'})</span>`;
+          }).join('');
+
+      document.getElementById('toulminContent').innerHTML = `
+        <div class="section-title" style="margin-top:0;">Cobertura de Stephen Toulmin (${scores.toulminCount}/6)</div>
+        <div class="bar-bg" style="margin-bottom:0.75rem;">
+          <div class="bar-val" style="width:${Math.round((scores.toulminCount/6)*100)}%; background:#7E22CE;"></div>
+        </div>
+        <div class="toulmin-grid">${toulminHtml}</div>
+
+        <div class="section-title">Tríada de Michel Tozzi</div>
+        <div class="rubric-list">
+          ${renderTozziRow('Problematizar', stats.tozzi.prob.length, '#2563EB')}
+          ${renderTozziRow('Conceptualizar', stats.tozzi.conc.length, '#4F46E5')}
+          ${renderTozziRow('Argumentar', stats.tozzi.arg.length, '#16A34A')}
+        </div>
+
+        <div class="section-title">Etiquetado de fuentes filosóficas</div>
+        <div>${authorsHtml}</div>
+      `;
+
+      // 3. PESTAÑA PATOLOGÍAS Y REVISIÓN
+      const alertsHtml = stats.alerts.length === 0
+        ? `<div class="alert-card none"><strong>✅ Sin patologías PAU graves detectadas.</strong> Tu texto evita los errores más frecuentes ante tribunales.</div>`
+        : stats.alerts.map(a => `
+            <div class="alert-card">
+              <strong>⚠️ ${escapeHtml(a.name)}</strong>
+              <div class="alert-quote">«${escapeHtml(a.quote)}»</div>
+              <div><strong>Antídoto didáctico:</strong> ${escapeHtml(a.antidote)}</div>
+            </div>
+          `).join('');
+
+      // 2 cambios prioritarios accionables
+      const priorities = [];
+      if (stats.alerts.length > 0) priorities.push(`Corrige la alerta de <strong>${stats.alerts[0].name}</strong> aplicando el antídoto sugerido.`);
+      const vagueAuthors = authorNames.filter(n => !stats.authors[n].wellTagged);
+      if (vagueAuthors.length > 0) priorities.push(`Completa el etiquetado de <strong>${vagueAuthors[0]}</strong> añadiendo obra, corriente o siglo.`);
+      if (stats.toulmin.garantia.length === 0) priorities.push('Explicita al menos una <strong>Garantía (Warrant)</strong> que conecte tus ejemplos con la tesis.');
+      if (priorities.length < 2) priorities.push('Revisa los conectores entre párrafos para asegurar una progresión fluida sin saltos lógicos.');
+
+      document.getElementById('patologiasContent').innerHTML = `
+        <div class="section-title" style="margin-top:0;">Patologías PAU detectadas (${stats.alerts.length})</div>
+        ${alertsHtml}
+
+        <div class="section-title">Retroalimentación en dos pasadas</div>
+        <div class="feedback-pass">
+          <strong>1.ª Pasada (Fondo filosófico y validez inferencial):</strong>
+          <ul style="padding-left:1.1rem; margin-top:0.3rem;">
+            ${priorities.slice(0, 2).map(p => `<li>${p}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="feedback-pass">
+          <strong>2.ª Pasada (Cohesión, léxico y forma):</strong>
+          <p style="margin-top:0.25rem;">Verifica que cada párrafo desarrolla una única idea nuclear, evita repeticiones léxicas y revisa la puntuación y ortografía (en PAU Andalucía las faltas penalizan a partir de la tercera).</p>
+        </div>
+      `;
+    }
+
+    function renderRubricRow(label, val, max) {
+      const pct = Math.round((val / max) * 100);
+      return `
+        <div class="rubric-row">
+          <div class="rubric-top"><span>${label}</span><span>${val.toFixed(2)} / ${max.toFixed(2)}</span></div>
+          <div class="bar-bg"><div class="bar-val" style="width:${pct}%;"></div></div>
+        </div>
+      `;
+    }
+
+    function renderTozziRow(label, count, color) {
+      const pct = Math.min(100, count * 25);
+      return `
+        <div class="rubric-row">
+          <div class="rubric-top"><span>${label}</span><span>${count} fragm.</span></div>
+          <div class="bar-bg"><div class="bar-val" style="width:${pct}%; background:${color};"></div></div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
